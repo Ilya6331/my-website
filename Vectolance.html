@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Vectolance — краудфандинг для мобильных приложений</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        /* header */
+        .header {
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        .auth-btn {
+            background: #2563eb;
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: background 0.2s;
+        }
+        .auth-btn:hover {
+            background: #1d4ed8;
+        }
+        .user-email {
+            font-size: 0.9rem;
+            background: #eef2ff;
+            padding: 6px 12px;
+            border-radius: 30px;
+            color: #1e40af;
+        }
+        .logout-btn {
+            background: none;
+            border: 1px solid #cbd5e1;
+            padding: 6px 14px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* main content */
+        .page {
+            display: none;
+            padding: 40px 0;
+            min-height: 70vh;
+        }
+        .active-page {
+            display: block;
+        }
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 40px 0;
+
+        }
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-menu a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+
+        /* слайдер */
+        
+        
+        .slider-container {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border-radius: 32px;
+    padding: 48px;
+    color: white;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;   /* ← скрываем выходящие части здесь */
+}
+
+.slider {
+    display: flex;
+    width: 100%;
+    transition: transform 0.4s ease;
+    /* overflow: hidden; — удаляем отсюда, его нет */
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100%;
+}
+        
+        
+                  .slide h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .slide p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .slider-controls {
+            text-align: center;
+            margin-top: 24px;
+        }
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: #475569;
+            border-radius: 50%;
+            margin: 0 6px;
+            cursor: pointer;
+        }
+        .dot.active-dot {
+            background: #3b82f6;
+            width: 28px;
+            border-radius: 10px;
+        }
+
+        /* card grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin-top: 32px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05);
+        }
+        .project-category {
+            font-size: 0.8rem;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .project-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        /* forms */
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            font-size: 1rem;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .edit-btn {
+            background: #f59e0b;
+            margin-top: 20px;
+        }
+        .danger-btn {
+            background: #ef4444;
+        }
+        .modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            max-width: 700px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 28px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .news-item {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+        }
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+        
+     html, body {
+    		height: 100%;
+	}
+	body {
+	    display: flex;
+	    flex-direction: column;
+	}
+	main {
+	    flex: 1;
+	}
+	.footer {
+	    margin-top: 0;
+	}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="container">
+        <div class="nav-bar">
+            <div class="logo">Vectolance</div>
+            <div class="nav-links">
+                <a href="#" data-page="home">Главная</a>
+                <a href="#" data-page="projects">Проекты</a>
+                <a href="#" data-page="news">Новости</a>
+                <a href="#" data-page="profile" id="profileLink">Профиль</a>
+                <span id="authSection">
+                    <a href="#" id="loginBtn" class="auth-btn">Регистрация / Вход</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <!-- Главная -->
+    <div id="homePage" class="page active-page">
+        <div class="container">
+           <div class="slider-container">
+    <div class="slider" id="slider">
+        <div class="slide"><h2>🚀 Инвестируйте в инновации</h2><p>Поддерживайте лучшие проекты мобильных приложений</p></div>
+        <div class="slide"><h2>💰 Получите бонусы до 20%</h2><p>Ранние инвесторы получают дополнительные токены и бонусы проекта</p></div>
+        <div class="slide"><h2>🔒 Безопасность и прозрачность</h2><p>Все средства защищены смарт-контрактами</p></div>
+    </div>
+    <div class="slider-controls" id="dots"></div>
+</div>            <h2>🔥 Последние проекты</h2>
+            
+            <div class="projects-grid" id="lastProjectsGrid"></div>
+            
+            <h2 style="margin-top: 48px;">📰 Последние новости</h2>
+		 <div id="lastNewsGrid" class="projects-grid" style="margin-bottom: 40px;"></div>
+            
+        </div>
+    </div>
+
+    <!-- Страница проектов (список) -->
+    <div id="projectsPage" class="page">
+        <div class="container">
+            <h2>Все проекты</h2>
+            <div class="projects-grid" id="allProjectsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Страница деталей проекта + редактирование (inline) -->
+    <div id="projectDetailPage" class="page">
+        <div class="container">
+            <button onclick="navigateTo('projects')" style="background:#e2e8f0;color:#1e293b;margin-bottom:20px;">← Назад к проектам</button>
+            <div id="projectDetailContainer"></div>
+            <div id="editProjectFormContainer" style="margin-top: 30px;"></div>
+        </div>
+    </div>
+
+    <!-- Страница ленты новостей -->
+    <div id="newsPage" class="page">
+        <div class="container">
+            <h2>Новости и обновления</h2>
+            <div id="newsList"></div>
+        </div>
+    </div>
+
+    <!-- Страница новости (детально) -->
+    <div id="singleNewsPage" class="page">
+        <div class="container">
+            <button onclick="navigateTo('news')" style="background:#e2e8f0;color:#1e293b;margin-bottom:20px;">← Все новости</button>
+            <div id="newsDetailContainer"></div>
+        </div>
+    </div>
+
+    <!-- Страница редактирования профиля -->
+    <div id="profilePage" class="page">
+        <div class="container">
+            <h2>Редактирование профиля</h2>
+            <form id="profileForm">
+                <div class="form-group"><label>Аватар (URL или загрузите файл)</label><input type="file" id="avatarUpload" accept="image/*"><img id="avatarPreview" class="avatar-preview" style="display:none"><input type="text" id="avatarUrl" placeholder="Ссылка на аватар"></div>
+                <div class="form-group"><label>Email</label><input type="email" id="profileEmail" required></div>
+                <div class="form-group"><label>Пароль (оставьте пустым, если не менять)</label><input type="password" id="profilePassword" placeholder="Новый пароль"></div>
+                <div class="form-group"><label>Телефон</label><input type="text" id="profilePhone"></div>
+                <div class="form-group"><label>Имя</label><input type="text" id="profileName"></div>
+                <div class="form-group"><label>Ссылка (сайт/соцсеть)</label><input type="text" id="profileWebsite"></div>
+                <div class="form-group"><label>Обо мне</label><textarea id="profileBio" rows="3"></textarea></div>
+                <button type="submit">Сохранить профиль</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<div class="footer">
+    <div class="container">
+        <div>© 2026 Vectolance — краудфандинг для IT</div>
+        <div class="footer-menu">
+            <a href="#" data-page="home">Главная</a>
+            <a href="#" data-page="projects">Проекты</a>
+            <a href="#" data-page="news">Новости</a>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно входа/регистрации -->
+<div id="authModal" style="display:none;" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3>Вход / Регистрация</h3>
+        <form id="authForm">
+            <div class="form-group"><label>Email</label><input type="email" id="authEmail" required></div>
+            <div class="form-group"><label>Пароль</label><input type="password" id="authPassword" required></div>
+            <button type="submit">Войти / Зарегистрироваться</button>
+            <p style="margin-top:12px;">Тестовый создатель: creator@example.com / любой пароль</p>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ---------- INITIAL DATA ----------
+    let currentUser = null;   // { email, name, phone, avatar, website, bio }
+    let projects = [];
+    let news = [];
+
+    // Загрузка из localStorage или дефолтные данные
+    function loadData() {
+        const storedProjects = localStorage.getItem('vectolance_projects');
+        if(storedProjects) projects = JSON.parse(storedProjects);
+        else {
+            
+            
+            
+            projects = [
+        { 
+            id: 1, 
+            title: "Приложение для доставки еды", 
+            fund: "Готовое решение \"под ключ\"", 
+            category: "E-commerce / Доставка", 
+            startDate: "", 
+            endDate: "", 
+            goalAmount: 0, 
+            raisedAmount: 0, 
+            bonus: "Бесплатная поддержка 3 месяца", 
+            description: "Полнофункциональное мобильное приложение для службы доставки еды из ресторанов. Включает: каталог блюд, корзину, онлайн-оплату, трекинг курьера в реальном времени, push-уведомления, личный кабинет с историей заказов, админ-панель для ресторана. Готово к запуску в App Store и Google Play.", 
+            icoDetails: "Стек: Flutter, Firebase, Node.js, PostgreSQL, Яндекс.Карты", 
+            specifications: "Кроссплатформенное (iOS + Android), интеграция с платежными системами (карты, SberPay, Apple Pay), система лояльности и промокодов.", 
+            team: [{name:"Команда Vectolance", role:"10+ разработчиков, дизайнеров, тестировщиков", photo:""}], 
+            social: {twitter: "", telegram: ""}, 
+            newsIds: [], 
+            ownerEmail: "creator@example.com",
+            image: "https://placehold.co/600x400?text=Delivery+App"
+        },
+        { 
+            id: 2, 
+            title: "Фитнес-трекер с ИИ", 
+            fund: "Готовое решение \"под ключ\"", 
+            category: "Health & Fitness", 
+            startDate: "", 
+            endDate: "", 
+            goalAmount: 0, 
+            raisedAmount: 0, 
+            bonus: "Интеграция с Apple Health / Google Fit", 
+            description: "Приложение для отслеживания тренировок, питания и сна с использованием искусственного интеллекта для персональных рекомендаций. Возможность ставить цели, отслеживать прогресс, получать уведомления-мотиваторы.", 
+            icoDetails: "Стек: React Native, TensorFlow Lite, Firebase, Node.js", 
+            specifications: "Анализ активности, графики прогресса, чат с тренером, синхронизация со смарт-часами.", 
+            team: [{name:"Команда Vectolance", role:"Специалисты по AI/ML", photo:""}], 
+            social: {}, 
+            newsIds: [], 
+            ownerEmail: "user@example.com",
+            image: "https://placehold.co/600x400?text=Fitness+App"
+        },
+        { 
+            id: 3, 
+            title: "Образовательная платформа (EdTech)", 
+            fund: "Готовое решение \"под ключ\"", 
+            category: "Образование", 
+            startDate: "", 
+            endDate: "", 
+            goalAmount: 0, 
+            raisedAmount: 0, 
+            bonus: "Адаптивный дизайн под любые устройства", 
+            description: "Мобильное приложение для онлайн-курсов: видеолекции, тесты, домашние задания, чат с преподавателем, сертификаты. Поддержка живых вебинаров и записей.", 
+            icoDetails: "Стек: Flutter, WebRTC, Node.js, MongoDB", 
+            specifications: "Адаптивный интерфейс, поддержка тысяч пользователей, система рейтинга и достижений.", 
+            team: [{name:"Команда Vectolance", role:"Full-stack разработчики", photo:""}], 
+            social: {}, 
+            newsIds: [], 
+            ownerEmail: "creator@example.com",
+            image: "https://placehold.co/600x400?text=EdTech+App"
+        },
+        { 
+            id: 4, 
+            title: "Сервис онлайн-записи (Beauty / Medical)", 
+            fund: "Готовое решение \"под ключ\"", 
+            category: "Услуги", 
+            startDate: "", 
+            endDate: "", 
+            goalAmount: 0, 
+            raisedAmount: 0, 
+            bonus: "Интеграция с CRM и календарями", 
+            description: "Приложение для записи клиентов к специалистам (салоны красоты, клиники, стоматологии). Функции: выбор мастера, свободные слоты, напоминания, онлайн-оплата, отзывы.", 
+            icoDetails: "Стек: React Native, Node.js, PostgreSQL, интеграция с Google Calendar", 
+            specifications: "Умное расписание, автоматические напоминания по SMS/push, отмены и переносы, рейтинг мастеров.", 
+            team: [{name:"Команда Vectolance", role:"Бэкенд + мобильные разработчики", photo:""}], 
+            social: {}, 
+            newsIds: [], 
+            ownerEmail: "user@example.com",
+            image: "https://placehold.co/600x400?text=Booking+App"
+        },
+        { 
+            id: 5, 
+            title: "Маркетплейс для товаров ручной работы", 
+            fund: "Готовое решение \"под ключ\"", 
+            category: "E-commerce", 
+            startDate: "", 
+            endDate: "", 
+            goalAmount: 0, 
+            raisedAmount: 0, 
+            bonus: "SEO-оптимизация и продвижение в сторах", 
+            description: "Аналог Etsy: продавцы создают витрины, загружают товары, покупатели ищут, оформляют заказы, оплачивают. Встроенный чат, система отзывов, рейтинг продавцов.", 
+            icoDetails: "Стек: Flutter, Node.js, ElasticSearch, Stripe", 
+            specifications: "Фильтрация по категориям, избранное, push-уведомления о статусе заказа, админ-панель для модерации.", 
+            team: [{name:"Команда Vectolance", role:"Frontend + DevOps", photo:""}], 
+            social: {}, 
+            newsIds: [], 
+            ownerEmail: "creator@example.com",
+            image: "https://placehold.co/600x400?text=Marketplace+App"
+        }
+    ];
+            
+            
+            
+                    }
+        const storedNews = localStorage.getItem('vectolance_news');
+        if(storedNews) news = JSON.parse(storedNews);
+        else {
+            news = [
+                  { id: 1, title: "CryptoFeed достиг 50% сбора", content: "<img src='https://lh3.googleusercontent.com/IHAObmdnriJhbz8I-ZDy01v2t_rPhcHEY_e5Nzqi9RillrUR2T37u2lCwW5TB8ytIww=w300/104/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Поздравляем команду! Проект привлёк 320 000$ из 500 000$. Инвесторы получат бонус 10% токенов.</p><p>Следующий этап — разработка MVP.</p>", authorEmail: "creator@example.com", authorName: "Алексей Иванов", date: "2026-04-20", excerpt: "Большой прогресс: собрано 320k$", image: "https://picsum.photos/id/104/300/200" },
+    { id: 2, title: "Новый партнёр Privacy Vision", content: "<img src='https://picsum.photos/id/26/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Сотрудничество с крупным фондом расширит возможности проекта. Планируется интеграция ZK-proofs.</p>", authorEmail: "user@example.com", authorName: "Мария Соколова", date: "2026-04-22", excerpt: "Партнёрство с фондом SecureCap", image: "https://picsum.photos/id/26/300/200" },
+    { id: 3, title: "Новая версия смарт-контрактов Vectolance", content: "<img src='https://picsum.photos/id/155/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Обновление платформы: ускоренные транзакции и снижение комиссии.</p>", authorEmail: "creator@example.com", authorName: "Admin", date: "2026-04-25", excerpt: "Технический апгрейд", image: "https://picsum.photos/id/155/300/200" },
+    { id: 4, title: "Открыт приём заявок на гранты для стартапов", content: "<img src='https://picsum.photos/id/29/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Vectolance совместно с фондом развития выделяет 100 000$ на лучшие идеи.</p>", authorEmail: "creator@example.com", authorName: "Ольга Петрова", date: "2026-04-27", excerpt: "Грантовая программа", image: "https://picsum.photos/id/29/300/200" },
+    { id: 5, title: "Интервью с основателем CryptoFeed", content: "<img src='https://picsum.photos/id/0/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Рассказываем о планах и видении развития децентрализованных новостей.</p>", authorEmail: "user@example.com", authorName: "Дмитрий Зайцев", date: "2026-04-28", excerpt: "Эксклюзивное интервью", image: "https://picsum.photos/id/0/300/200" }            ];
+        }
+    }
+    function saveProjects() { localStorage.setItem('vectolance_projects', JSON.stringify(projects)); }
+    function saveNews() { localStorage.setItem('vectolance_news', JSON.stringify(news)); }
+
+    // Пользователь
+    function saveUserToStorage() { if(currentUser) localStorage.setItem('vectolance_user', JSON.stringify(currentUser)); }
+    function loadUser() {
+        const userData = localStorage.getItem('vectolance_user');
+        if(userData) currentUser = JSON.parse(userData);
+        else currentUser = null;
+        updateAuthUI();
+    }
+
+    function updateAuthUI() {
+        const authSection = document.getElementById('authSection');
+        if(currentUser) {
+            authSection.innerHTML = `<span class="user-email">${currentUser.email}</span> <button class="logout-btn" id="logoutBtn">Выйти</button>`;
+            document.getElementById('logoutBtn')?.addEventListener('click', () => { currentUser = null; localStorage.removeItem('vectolance_user'); updateAuthUI(); navigateTo('home'); });
+        } else {
+            authSection.innerHTML = `<a href="#" id="loginBtn" class="auth-btn">Регистрация / Вход</a>`;
+            document.getElementById('loginBtn')?.addEventListener('click', () => { document.getElementById('authModal').style.display = 'flex'; });
+        }
+        // обновить ссылку профиля
+        const profileLink = document.getElementById('profileLink');
+        if(profileLink) profileLink.style.display = currentUser ? 'inline-block' : 'none';
+    }
+
+    // авто обновление страниц
+    function renderHome() {
+        const lastProjects = [...projects].slice(0, 3);
+        const grid = document.getElementById('lastProjectsGrid');
+        grid.innerHTML = lastProjects.map(p => `
+            <div class="project-card" onclick="viewProject(${p.id})">
+                <div class="project-category">${p.category}</div>
+                <div class="project-title">${p.title}</div>
+                <div>Фонд: ${p.fund}</div>
+                <div>Собрано: $${p.raisedAmount} / $${p.goalAmount}</div>
+            </div>
+        `).join('');
+        lastProjectsGrid.innerHTML = lastProjects.map(p => `
+    <div class="project-card" onclick="viewProject(${p.id})">
+        <div class="project-category">${p.category}</div>
+        <div class="project-title">${p.title}</div>
+        <div>Закажите разработку под ключ</div>
+        <div style="margin-top:8px;">🎁 ${p.bonus}</div>
+    </div>
+`).join('');
+        // рендер последних новостей (3 шт)
+const lastNews = [...news].sort((a,b)=> new Date(b.date) - new Date(a.date)).slice(0,3);
+const lastNewsGrid = document.getElementById('lastNewsGrid');
+if(lastNewsGrid) {
+    lastNewsGrid.innerHTML = lastNews.map(n => `
+        <div class="project-card" onclick="viewNews(${n.id})" style="cursor:pointer;">
+            <div class="project-category">📢 Новость</div>
+            <div class="project-title">${n.title}</div>
+            <div>${n.date} | ${n.authorName}</div>
+            <p style="margin-top:8px;">${n.excerpt.substring(0, 100)}...</p>
+        </div>
+    `).join('');
+}
+    }
+    function renderAllProjects() {
+        const grid = document.getElementById('allProjectsGrid');
+        grid.innerHTML = projects.map(p => `
+    <div class="project-card" onclick="viewProject(${p.id})">
+        <div class="project-category">${p.category}</div>
+        <div class="project-title">${p.title}</div>
+        <div>Готовое решение для вашего бизнеса</div>
+        <div style="margin-top:8px;">⭐ ${p.bonus}</div>
+    </div>
+`).join('');    }
+    function viewProject(id) {
+        window.currentProjectId = id;
+        renderProjectDetail(id);
+        navigateTo('projectDetail');
+    }
+  
+  
+  
+  function renderProjectDetail(id) {
+    const project = projects.find(p => p.id == id);
+    if(!project) return;
+    const container = document.getElementById('projectDetailContainer');
+    const isCreator = currentUser && currentUser.email === project.ownerEmail;
+    container.innerHTML = `
+        <h1>${project.title}</h1>
+        <p><strong>Тип решения:</strong> ${project.fund}</p>
+        <p><strong>Категория:</strong> ${project.category}</p>
+        <p><strong>Бонус при заказе:</strong> ${project.bonus}</p>
+        <p><strong>Описание:</strong> ${project.description}</p>
+        <p><strong>Технологический стек:</strong> ${project.icoDetails}</p>
+        <p><strong>Ключевые особенности:</strong> ${project.specifications}</p>
+        <p><strong>Команда Vectolance:</strong> ${project.team.map(m => `${m.name} (${m.role})`).join(', ')}</p>
+    `;
+    const editContainer = document.getElementById('editProjectFormContainer');
+    if(isCreator) {
+        editContainer.innerHTML = `<button class="edit-btn" onclick="showEditProjectForm(${id})">✏️ Редактировать проект (для админа)</button>`;
+    } else editContainer.innerHTML = '';
+}
+  
+  
+    function showEditProjectForm(id) {
+        const proj = projects.find(p=>p.id==id);
+        if(!proj) return;
+        const formHtml = `
+            <div style="background:#fff; padding:24px; border-radius:24px;">
+                <h3>Редактирование проекта</h3>
+                <div class="form-group"><label>Название проекта</label><input id="edit_title" value="${proj.title}"></div>
+                <div class="form-group"><label>Название фонда</label><input id="edit_fund" value="${proj.fund}"></div>
+                <div class="form-group"><label>Категория</label><input id="edit_category" value="${proj.category}"></div>
+                <div class="form-group"><label>Дата старта</label><input type="date" id="edit_start" value="${proj.startDate}"></div>
+                <div class="form-group"><label>Дата финиша</label><input type="date" id="edit_end" value="${proj.endDate}"></div>
+                <div class="form-group"><label>Цель сбора ($)</label><input id="edit_goal" value="${proj.goalAmount}"></div>
+                <div class="form-group"><label>Собрано ($)</label><input id="edit_raised" value="${proj.raisedAmount}"></div>
+                <div class="form-group"><label>Бонус инвесторам</label><input id="edit_bonus" value="${proj.bonus}"></div>
+                <div class="form-group"><label>Описание проекта</label><textarea id="edit_desc">${proj.description}</textarea></div>
+                <div class="form-group"><label>ICO проекта</label><input id="edit_ico" value="${proj.icoDetails}"></div>
+                <div class="form-group"><label>Спецификация</label><textarea id="edit_spec">${proj.specifications}</textarea></div>
+                <div class="form-group"><label>Команда (JSON: [{"name":"","role":""}])</label><textarea id="edit_team">${JSON.stringify(proj.team)}</textarea></div>
+                <div class="form-group"><label>Соцсети (Twitter, Telegram)</label><input id="edit_twitter" placeholder="Twitter" value="${proj.social.twitter || ''}"><input id="edit_telegram" placeholder="Telegram" value="${proj.social.telegram || ''}"></div>
+                <button onclick="saveProjectEdit(${id})">Сохранить изменения</button>
+                <button onclick="document.getElementById('editProjectFormContainer').innerHTML=''">Отмена</button>
+            </div>
+        `;
+        document.getElementById('editProjectFormContainer').innerHTML = formHtml;
+    }
+    function saveProjectEdit(id) {
+        const idx = projects.findIndex(p=>p.id==id);
+        if(idx===-1) return;
+        projects[idx] = {
+            ...projects[idx],
+            title: document.getElementById('edit_title').value,
+            fund: document.getElementById('edit_fund').value,
+            category: document.getElementById('edit_category').value,
+            startDate: document.getElementById('edit_start').value,
+            endDate: document.getElementById('edit_end').value,
+            goalAmount: Number(document.getElementById('edit_goal').value),
+            raisedAmount: Number(document.getElementById('edit_raised').value),
+            bonus: document.getElementById('edit_bonus').value,
+            description: document.getElementById('edit_desc').value,
+            icoDetails: document.getElementById('edit_ico').value,
+            specifications: document.getElementById('edit_spec').value,
+            team: JSON.parse(document.getElementById('edit_team').value),
+            social: { twitter: document.getElementById('edit_twitter').value, telegram: document.getElementById('edit_telegram').value }
+        };
+        saveProjects();
+        renderProjectDetail(id);
+        renderAllProjects();
+        renderHome();
+        document.getElementById('editProjectFormContainer').innerHTML = '';
+        alert('Проект обновлён');
+    }
+
+    // новости
+    function renderNewsList() {
+        const container = document.getElementById('newsList');
+        container.innerHTML = `<div class="news-list">${news.map(n => `<div class="news-item"><img src="${n.image || 'https://via.placeholder.com/80'}" style="width:60px; height:60px; object-fit:cover; border-radius:12px; float:left; margin-right:16px;"><div style="overflow:hidden"><strong>${n.title}</strong> <span style="color:#475569">${n.date} от ${n.authorName}</span><p>${n.excerpt}</p><button onclick="viewNews(${n.id})">Читать</button></div><div style="clear:both"></div></div>`).join('')}</div>`;    }
+    function viewNews(id) {
+        window.currentNewsId = id;
+        renderSingleNews(id);
+        navigateTo('singleNews');
+    }
+    function renderSingleNews(id) {
+        const n = news.find(x=>x.id==id);
+        if(!n) return;
+        const isAuthor = currentUser && currentUser.email === n.authorEmail;
+        const container = document.getElementById('newsDetailContainer');
+        const imageHtml = n.image ? `<img src="${n.image}" style="width:100%; max-width:500px; border-radius:16px; margin:16px 0;" />` : '';
+container.innerHTML = `<h1>${n.title}</h1><p>${n.date} | Автор: ${n.authorName}</p>${imageHtml}<div>${n.content}</div>`;
+if(isAuthor) {
+    container.innerHTML += `<button class="edit-btn" onclick="showEditNewsForm(${id})">✏️ Редактировать новость</button>`;
+    if(!document.getElementById('editNewsForm')) container.innerHTML += `<div id="editNewsForm"></div>`;
+}    }
+    function showEditNewsForm(id) {
+        const n = news.find(x=>x.id==id);
+        const formDiv = document.getElementById('editNewsForm');
+        if(!formDiv) return;
+        formDiv.innerHTML = `
+            <div style="margin-top:24px; background:#f1f5f9; padding:20px; border-radius:24px;">
+                <h4>Редактирование</h4>
+                <div><label>Заголовок</label><input id="edit_news_title" value="${n.title}"></div>
+                <div><label>Краткое описание</label><input id="edit_news_excerpt" value="${n.excerpt}"></div>
+                <div><label>Текст новости</label><textarea id="edit_news_content">${n.content}</textarea></div>
+                <button onclick="saveNewsEdit(${id})">Сохранить</button>
+            </div>
+        `;
+    }
+    function saveNewsEdit(id) {
+        const idx = news.findIndex(x=>x.id==id);
+        if(idx!==-1) {
+            news[idx].title = document.getElementById('edit_news_title').value;
+            news[idx].excerpt = document.getElementById('edit_news_excerpt').value;
+            news[idx].content = document.getElementById('edit_news_content').value;
+            saveNews();
+            renderSingleNews(id);
+            renderNewsList();
+            alert('Новость обновлена');
+        }
+    }
+
+    // Профиль
+    function loadProfileForm() {
+        if(!currentUser) { alert('Нужно войти'); navigateTo('home'); return; }
+        document.getElementById('profileEmail').value = currentUser.email || '';
+        document.getElementById('profilePhone').value = currentUser.phone || '';
+        document.getElementById('profileName').value = currentUser.name || '';
+        document.getElementById('profileWebsite').value = currentUser.website || '';
+        document.getElementById('profileBio').value = currentUser.bio || '';
+        document.getElementById('avatarUrl').value = currentUser.avatar || '';
+        if(currentUser.avatar) document.getElementById('avatarPreview').src = currentUser.avatar, document.getElementById('avatarPreview').style.display='block';
+        else document.getElementById('avatarPreview').style.display='none';
+
+        document.getElementById('avatarUpload').onchange = function(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    document.getElementById('avatarUrl').value = ev.target.result;
+                    document.getElementById('avatarPreview').src = ev.target.result;
+                    document.getElementById('avatarPreview').style.display='block';
+                };
+                reader.readAsDataURL(file);
+            }
+        };
+    }
+    document.getElementById('profileForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if(!currentUser) return;
+        currentUser.email = document.getElementById('profileEmail').value;
+        currentUser.phone = document.getElementById('profilePhone').value;
+        currentUser.name = document.getElementById('profileName').value;
+        currentUser.website = document.getElementById('profileWebsite').value;
+        currentUser.bio = document.getElementById('profileBio').value;
+        currentUser.avatar = document.getElementById('avatarUrl').value;
+        if(document.getElementById('profilePassword').value) currentUser.password = document.getElementById('profilePassword').value;
+        saveUserToStorage();
+        updateAuthUI();
+        alert('Профиль сохранён');
+    });
+
+    // auth
+    document.getElementById('authForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value;
+        const pass = document.getElementById('authPassword').value;
+        // простая имитация
+        currentUser = { email: email, name: email.split('@')[0], avatar: '', phone: '', website: '', bio: '' };
+        saveUserToStorage();
+        updateAuthUI();
+        closeModal();
+        navigateTo('home');
+    });
+    function closeModal() { document.getElementById('authModal').style.display = 'none'; }
+
+    // слайдер
+    let slideIndex = 0;
+    function initSlider() {
+        
+    const slides = document.querySelectorAll('.slide');
+    const dotsDiv = document.getElementById('dots');
+    if (!dotsDiv) return;
+    dotsDiv.innerHTML = '';
+    for(let i = 0; i < slides.length; i++) {
+        const dot = document.createElement('span');
+        dot.classList.add('dot');
+        dot.dataset.index = i;
+        dot.addEventListener('click', () => {
+            slideIndex = i;
+            updateSlider();
+        });
+        dotsDiv.appendChild(dot);
+    }
+    
+    
+    updateSlider();
+    setInterval(() => {
+        slideIndex = (slideIndex + 1) % slides.length;
+        updateSlider();
+    }, 5000);    
+    }
+    
+    
+    function updateSlider() {
+    const slider = document.querySelector('.slider');
+    const slides = document.querySelectorAll('.slide');
+    if (!slider || slides.length === 0) return;
+    slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+    document.querySelectorAll('.dot').forEach((dot, idx) => {
+        if (idx === slideIndex) dot.classList.add('active-dot');
+        else dot.classList.remove('active-dot');
+    });
+	}
+
+
+    // навигация
+    function navigateTo(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(pageId + 'Page').classList.add('active-page');
+        if(pageId === 'home') { renderHome(); }
+        if(pageId === 'projects') { renderAllProjects(); }
+        if(pageId === 'news') { renderNewsList(); }
+        if(pageId === 'profile') { loadProfileForm(); }
+    }
+    window.navigateTo = navigateTo;
+    window.viewProject = viewProject;
+    window.viewNews = viewNews;
+    window.showEditProjectForm = showEditProjectForm;
+    window.saveProjectEdit = saveProjectEdit;
+    window.showEditNewsForm = showEditNewsForm;
+    window.saveNewsEdit = saveNewsEdit;
+
+    document.querySelectorAll('[data-page]').forEach(link => {
+        link.addEventListener('click', (e) => { e.preventDefault(); navigateTo(link.dataset.page); });
+    });
+
+    loadData();
+    loadUser();
+    renderHome();
+    renderAllProjects();
+    renderNewsList();
+    initSlider();
+    updateAuthUI();
+    // если нужно стартовый проект creator
+</script>
+</body>
+</html>
