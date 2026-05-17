@@ -9,6 +9,70 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
     <style>
+    
+    .floating-contact {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2563eb;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+    z-index: 999;
+}
+.floating-contact:hover {
+    transform: scale(1.05);
+    background: #1d4ed8;
+}
+.floating-contact i {
+    font-size: 28px;
+}
+
+/* Кнопка связи в хедере */
+.contact-header-btn {
+    background: #10b981;
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 40px;
+    transition: background 0.2s;
+}
+.contact-header-btn:hover {
+    background: #059669;
+}
+
+/* Блок призыва на главной */
+.cta-section {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 32px;
+    padding: 48px;
+    text-align: center;
+    color: white;
+    margin: 48px 0;
+}
+.cta-section h3 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+.cta-section .cta-button {
+    background: white;
+    color: #2563eb;
+    padding: 12px 32px;
+    font-size: 1.1rem;
+    margin-top: 16px;
+    display: inline-block;
+}
+.cta-section .cta-button:hover {
+    background: #f1f5f9;
+}
+    
+    
         * {
             margin: 0;
             padding: 0;
@@ -122,28 +186,54 @@
         /* слайдер */
         
         
-        .slider-container {
+       .slider-container {
     background: linear-gradient(135deg, #0f172a, #1e293b);
     border-radius: 32px;
     padding: 48px;
     color: white;
     margin-bottom: 48px;
     position: relative;
-    overflow: hidden;   /* ← скрываем выходящие части здесь */
-}
-
-.slider {
-    display: flex;
-    width: 100%;
-    transition: transform 0.4s ease;
-    /* overflow: hidden; — удаляем отсюда, его нет */
 }
 
 .slide {
-    flex: 0 0 100%;
-    width: 100%;
+    display: none;
+    text-align: center;
 }
-        
+
+.slide.active-slide {
+    display: block;
+}
+
+.slide h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+.slide p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.slider-controls {
+    text-align: center;
+    margin-top: 32px;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #475569;
+    border-radius: 50%;
+    margin: 0 6px;
+    cursor: pointer;
+}
+
+.dot.active-dot {
+    background: #3b82f6;
+    width: 28px;
+    border-radius: 10px;
+}        
         
                   .slide h2 {
             font-size: 2rem;
@@ -292,9 +382,116 @@
 	.footer {
 	    margin-top: 0;
 	}
+	
+	
+	/* Footer styles */
+.footer {
+    background: #0f172a;
+    color: #94a3b8;
+    padding-top: 48px;
+    margin-top: 60px;
+}
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+.footer-col h4 {
+    color: white;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+.footer-col p {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+.footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.footer-col a:hover {
+    color: #3b82f6;
+}
+.social-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+}
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: #1e293b;
+    border-radius: 50%;
+    color: #cbd5e1;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+.social-links a:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-2px);
+}
+.footer-menu-list {
+    list-style: none;
+    padding: 0;
+}
+.footer-menu-list li {
+    margin-bottom: 10px;
+}
+.footer-menu-list a {
+    color: #94a3b8;
+    text-decoration: none;
+}
+.footer-menu-list a:hover {
+    color: #3b82f6;
+}
+.footer-bottom {
+    border-top: 1px solid #1e293b;
+    margin-top: 40px;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.8rem;
+}
+	
+	
     </style>
 </head>
 <body>
+
+<!-- Плавающая кнопка связи -->
+<div class="floating-contact" id="floatingContactBtn">
+    <i class="fas fa-comment-dots"></i>
+</div>
+
+<!-- Модальное окно обратной связи -->
+<div id="contactModal" style="display:none;" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeContactModal()">&times;</span>
+        <h3>Оставить заявку</h3>
+        <p>Мы свяжемся с вами в течение 15 минут</p>
+        <form id="contactForm">
+            <div class="form-group"><label>Ваше имя</label><input type="text" id="contactName" required></div>
+            <div class="form-group"><label>Телефон</label><input type="tel" id="contactPhone" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="contactEmail" required></div>
+            <div class="form-group"><label>Сообщение (необязательно)</label><textarea id="contactMessage" rows="3"></textarea></div>
+            <button type="submit">Отправить заявку</button>
+        </form>
+    </div>
+</div>
 
 <div class="header">
     <div class="container">
@@ -305,6 +502,7 @@
                 <a href="#" data-page="projects">Проекты</a>
                 <a href="#" data-page="news">Новости</a>
                 <a href="#" data-page="profile" id="profileLink">Профиль</a>
+                <a href="#" id="contactHeaderBtn" style="background:#10b981; color:white; padding:8px 18px; border-radius:40px;">📞 Связаться</a>
                 <span id="authSection">
                     <a href="#" id="loginBtn" class="auth-btn">Регистрация / Вход</a>
                 </span>
@@ -317,20 +515,34 @@
     <!-- Главная -->
     <div id="homePage" class="page active-page">
         <div class="container">
-           <div class="slider-container">
-    <div class="slider" id="slider">
-        <div class="slide"><h2>🚀 Инвестируйте в инновации</h2><p>Поддерживайте лучшие проекты мобильных приложений</p></div>
-        <div class="slide"><h2>💰 Получите бонусы до 20%</h2><p>Ранние инвесторы получают дополнительные токены и бонусы проекта</p></div>
-        <div class="slide"><h2>🔒 Безопасность и прозрачность</h2><p>Все средства защищены смарт-контрактами</p></div>
+         
+         <div class="slider-container">
+    <div class="slide active-slide" data-slide="0">
+        <h2>🚀 Разработка мобильных приложений под ключ</h2>
+        <p>От идеи до публикации в App Store и Google Play. Полный цикл без посредников.</p>
+    </div>
+    <div class="slide" data-slide="1">
+        <h2>💰 Прозрачная смета и фиксированные сроки</h2>
+        <p>Никаких скрытых платежей. Вы всегда знаете, за что платите и когда получите результат.</p>
+    </div>
+    <div class="slide" data-slide="2">
+        <h2>🔒 Бесплатная поддержка 3 месяца</h2>
+        <p>Исправляем ошибки, обновляем под новые версии ОС – без доплат.</p>
     </div>
     <div class="slider-controls" id="dots"></div>
-</div>            <h2>🔥 Последние проекты</h2>
+</div>
+         
+                     <h2>Последние проекты</h2>
             
             <div class="projects-grid" id="lastProjectsGrid"></div>
             
             <h2 style="margin-top: 48px;">📰 Последние новости</h2>
 		 <div id="lastNewsGrid" class="projects-grid" style="margin-bottom: 40px;"></div>
-            
+            	<div class="cta-section">
+    <h3>Готовы обсудить ваш проект?</h3>
+    <p>Оставьте заявку — и мы подготовим индивидуальное коммерческое предложение.</p>
+    <button class="cta-button" id="ctaContactBtn">Связаться сейчас</button>
+</div>
         </div>
     </div>
 
@@ -339,6 +551,9 @@
         <div class="container">
             <h2>Все проекты</h2>
             <div class="projects-grid" id="allProjectsGrid"></div>
+            <div style="text-align: center; margin-top: 48px;">
+    <button id="projectsContactBtn" style="background:#10b981; padding:12px 32px; font-size:1.1rem;">Нужен подобный проект? Свяжитесь с нами</button>
+</div>
         </div>
     </div>
 
@@ -348,14 +563,21 @@
             <button onclick="navigateTo('projects')" style="background:#e2e8f0;color:#1e293b;margin-bottom:20px;">← Назад к проектам</button>
             <div id="projectDetailContainer"></div>
             <div id="editProjectFormContainer" style="margin-top: 30px;"></div>
+            <div style="text-align: center; margin-top: 32px;">
+    <button id="detailContactBtn" style="background:#10b981; padding:12px 32px;">Хотите такой же продукт? Оставить заявку</button>
+</div>
         </div>
     </div>
 
     <!-- Страница ленты новостей -->
     <div id="newsPage" class="page">
+    
         <div class="container">
             <h2>Новости и обновления</h2>
             <div id="newsList"></div>
+            <div style="text-align: center; margin-top: 48px;">
+    <button id="newsContactBtn" style="background:#10b981; padding:12px 32px;">По вопросам сотрудничества – напишите нам</button>
+</div>
         </div>
     </div>
 
@@ -387,15 +609,39 @@
 
 <div class="footer">
     <div class="container">
-        <div>© 2026 Vectolance — краудфандинг для IT</div>
-        <div class="footer-menu">
-            <a href="#" data-page="home">Главная</a>
-            <a href="#" data-page="projects">Проекты</a>
-            <a href="#" data-page="news">Новости</a>
+        <div class="footer-col">
+            <div class="logo" style="color: white; background: none; margin-bottom: 16px;">Vectolance</div>
+            <p style="margin-bottom: 16px;">Разработка мобильных приложений под ключ. От идеи до публикации в сторах.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Контакты</h4>
+            <p><i class="fas fa-map-marker-alt"></i> г. Санкт-Петербург, ул. Тверская, д. 15, офис 405</p>
+            <p><i class="fas fa-phone"></i> <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+            <p><i class="fas fa-envelope"></i> <a href="mailto:info@vectolance.com">info@vectolance.com</a></p>
+            <p><i class="fas fa-clock"></i> Пн–Пт: 10:00 – 19:00</p>
+        </div>
+        <div class="footer-col">
+            <h4>Меню</h4>
+            <ul class="footer-menu-list">
+                <li><a href="#" data-page="home">Главная</a></li>
+                <li><a href="#" data-page="projects">Проекты</a></li>
+                <li><a href="#" data-page="news">Новости</a></li>
+                <li><a href="#" data-page="profile">Профиль</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p>© 2026 Vectolance. Все права защищены.</p>
         </div>
     </div>
 </div>
-
 <!-- Модальное окно входа/регистрации -->
 <div id="authModal" style="display:none;" class="modal">
     <div class="modal-content">
@@ -529,12 +775,12 @@
         if(storedNews) news = JSON.parse(storedNews);
         else {
             news = [
-                  { id: 1, title: "CryptoFeed достиг 50% сбора", content: "<img src='https://lh3.googleusercontent.com/IHAObmdnriJhbz8I-ZDy01v2t_rPhcHEY_e5Nzqi9RillrUR2T37u2lCwW5TB8ytIww=w300/104/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Поздравляем команду! Проект привлёк 320 000$ из 500 000$. Инвесторы получат бонус 10% токенов.</p><p>Следующий этап — разработка MVP.</p>", authorEmail: "creator@example.com", authorName: "Алексей Иванов", date: "2026-04-20", excerpt: "Большой прогресс: собрано 320k$", image: "https://picsum.photos/id/104/300/200" },
-    { id: 2, title: "Новый партнёр Privacy Vision", content: "<img src='https://picsum.photos/id/26/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Сотрудничество с крупным фондом расширит возможности проекта. Планируется интеграция ZK-proofs.</p>", authorEmail: "user@example.com", authorName: "Мария Соколова", date: "2026-04-22", excerpt: "Партнёрство с фондом SecureCap", image: "https://picsum.photos/id/26/300/200" },
-    { id: 3, title: "Новая версия смарт-контрактов Vectolance", content: "<img src='https://picsum.photos/id/155/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Обновление платформы: ускоренные транзакции и снижение комиссии.</p>", authorEmail: "creator@example.com", authorName: "Admin", date: "2026-04-25", excerpt: "Технический апгрейд", image: "https://picsum.photos/id/155/300/200" },
-    { id: 4, title: "Открыт приём заявок на гранты для стартапов", content: "<img src='https://picsum.photos/id/29/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Vectolance совместно с фондом развития выделяет 100 000$ на лучшие идеи.</p>", authorEmail: "creator@example.com", authorName: "Ольга Петрова", date: "2026-04-27", excerpt: "Грантовая программа", image: "https://picsum.photos/id/29/300/200" },
-    { id: 5, title: "Интервью с основателем CryptoFeed", content: "<img src='https://picsum.photos/id/0/600/300' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Рассказываем о планах и видении развития децентрализованных новостей.</p>", authorEmail: "user@example.com", authorName: "Дмитрий Зайцев", date: "2026-04-28", excerpt: "Эксклюзивное интервью", image: "https://picsum.photos/id/0/300/200" }            ];
-        }
+    { id: 1, title: "Vectolance запускает новую программу для стартапов", content: "<img src='https://placehold.co/600x300?text=Vectolance+News' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Мы рады сообщить о запуске акселерационной программы для молодых IT-проектов. Лучшие стартапы получат гранты и менторскую поддержку.</p><p>Приём заявок открыт до конца года.</p>", authorEmail: "creator@example.com", authorName: "Алексей Иванов", date: "2026-05-01", excerpt: "Акселерационная программа Vectolance", image: "https://placehold.co/300x200?text=News" },
+    { id: 2, title: "Новый партнёр – фонд SecureCap", content: "<img src='https://placehold.co/600x300?text=Partnership' style='width:100%; border-radius:16px; margin:16px 0;'/><p>SecureCap инвестирует в проекты, разработанные на платформе Vectolance. Условия сотрудничества – на странице фонда.</p>", authorEmail: "user@example.com", authorName: "Мария Соколова", date: "2026-05-03", excerpt: "Стратегическое партнёрство", image: "https://placehold.co/300x200?text=Partnership" },
+    { id: 3, title: "Технический апгрейд платформы", content: "<img src='https://placehold.co/600x300?text=Tech+Upgrade' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Внедрены новые инструменты аналитики и ускорена обработка заявок. Сайт стал ещё быстрее.</p>", authorEmail: "creator@example.com", authorName: "Админ", date: "2026-04-25", excerpt: "Улучшение производительности", image: "https://placehold.co/300x200?text=Upgrade" },
+    { id: 4, title: "Грантовая программа для стартапов", content: "<img src='https://placehold.co/600x300?text=Grants' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Vectolance совместно с фондом развития выделяет 1 000 000 рублей на лучшие идеи мобильных приложений.</p>", authorEmail: "creator@example.com", authorName: "Ольга Петрова", date: "2026-04-27", excerpt: "Гранты до 1 млн руб.", image: "https://placehold.co/300x200?text=Grant" },
+    { id: 5, title: "Интервью с основателем Vectolance", content: "<img src='https://placehold.co/600x300?text=Interview' style='width:100%; border-radius:16px; margin:16px 0;'/><p>Рассказываем о планах развития компании и трендах в мобильной разработке на 2026 год.</p>", authorEmail: "user@example.com", authorName: "Дмитрий Зайцев", date: "2026-04-28", excerpt: "Эксклюзивное интервью", image: "https://placehold.co/300x200?text=Interview" }
+];        }
     }
     function saveProjects() { localStorage.setItem('vectolance_projects', JSON.stringify(projects)); }
     function saveNews() { localStorage.setItem('vectolance_news', JSON.stringify(news)); }
@@ -691,23 +937,25 @@ if(lastNewsGrid) {
     // новости
     function renderNewsList() {
         const container = document.getElementById('newsList');
-        container.innerHTML = `<div class="news-list">${news.map(n => `<div class="news-item"><img src="${n.image || 'https://via.placeholder.com/80'}" style="width:60px; height:60px; object-fit:cover; border-radius:12px; float:left; margin-right:16px;"><div style="overflow:hidden"><strong>${n.title}</strong> <span style="color:#475569">${n.date} от ${n.authorName}</span><p>${n.excerpt}</p><button onclick="viewNews(${n.id})">Читать</button></div><div style="clear:both"></div></div>`).join('')}</div>`;    }
+        container.innerHTML = `<div class="news-list">${news.map(n => `<div class="news-item"><img src="${n.image || 'https://placehold.co/80x80?text=No+Image'}" style="width:60px; height:60px; object-fit:cover; border-radius:12px; float:left; margin-right:16px;"><div style="overflow:hidden"><strong>${n.title}</strong> <span style="color:#475569">${n.date} от ${n.authorName}</span><p>${n.excerpt}</p><button onclick="viewNews(${n.id})">Читать</button></div><div style="clear:both"></div></div>`).join('')}</div>`;    }
     function viewNews(id) {
         window.currentNewsId = id;
         renderSingleNews(id);
         navigateTo('singleNews');
     }
     function renderSingleNews(id) {
-        const n = news.find(x=>x.id==id);
-        if(!n) return;
-        const isAuthor = currentUser && currentUser.email === n.authorEmail;
-        const container = document.getElementById('newsDetailContainer');
-        const imageHtml = n.image ? `<img src="${n.image}" style="width:100%; max-width:500px; border-radius:16px; margin:16px 0;" />` : '';
-container.innerHTML = `<h1>${n.title}</h1><p>${n.date} | Автор: ${n.authorName}</p>${imageHtml}<div>${n.content}</div>`;
-if(isAuthor) {
-    container.innerHTML += `<button class="edit-btn" onclick="showEditNewsForm(${id})">✏️ Редактировать новость</button>`;
-    if(!document.getElementById('editNewsForm')) container.innerHTML += `<div id="editNewsForm"></div>`;
-}    }
+       const n = news.find(x => x.id == id);
+    if (!n) return;
+    const isAuthor = currentUser && currentUser.email === n.authorEmail;
+    const container = document.getElementById('newsDetailContainer');
+    // Убрали imageHtml – оставляем только content, где уже есть <img>
+    container.innerHTML = `<h1>${n.title}</h1>
+                           <p>${n.date} | Автор: ${n.authorName}</p>
+                           <div>${n.content}</div>`;
+    if (isAuthor) {
+        container.innerHTML += `<button class="edit-btn" onclick="showEditNewsForm(${id})">✏️ Редактировать новость</button>`;
+        if (!document.getElementById('editNewsForm')) container.innerHTML += `<div id="editNewsForm"></div>`;
+    }}
     function showEditNewsForm(id) {
         const n = news.find(x=>x.id==id);
         const formDiv = document.getElementById('editNewsForm');
@@ -790,9 +1038,10 @@ if(isAuthor) {
     function closeModal() { document.getElementById('authModal').style.display = 'none'; }
 
     // слайдер
-    let slideIndex = 0;
-    function initSlider() {
-        
+    // слайдер
+let slideIndex = 0;
+
+function initSlider() {
     const slides = document.querySelectorAll('.slide');
     const dotsDiv = document.getElementById('dots');
     if (!dotsDiv) return;
@@ -800,34 +1049,54 @@ if(isAuthor) {
     for(let i = 0; i < slides.length; i++) {
         const dot = document.createElement('span');
         dot.classList.add('dot');
-        dot.dataset.index = i;
+        if(i === slideIndex) dot.classList.add('active-dot');
         dot.addEventListener('click', () => {
-            slideIndex = i;
-            updateSlider();
+            showSlide(i);
         });
         dotsDiv.appendChild(dot);
     }
-    
-    
-    updateSlider();
+    showSlide(0);
     setInterval(() => {
-        slideIndex = (slideIndex + 1) % slides.length;
-        updateSlider();
-    }, 5000);    
-    }
-    
+        let next = (slideIndex + 1) % slides.length;
+        showSlide(next);
+    }, 5000);
+}
+
+function showSlide(index) {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    if(!slides.length) return;
+    slides.forEach((slide, i) => {
+        if(i === index) slide.classList.add('active-slide');
+        else slide.classList.remove('active-slide');
+    });
+    dots.forEach((dot, i) => {
+        if(i === index) dot.classList.add('active-dot');
+        else dot.classList.remove('active-dot');
+    });
+    slideIndex = index;
+}    
     
     function updateSlider() {
     const slider = document.querySelector('.slider');
+    const container = document.querySelector('.slider-container');
     const slides = document.querySelectorAll('.slide');
-    if (!slider || slides.length === 0) return;
-    slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+    if (!slider || !slides.length || !container) return;
+    
+    const visibleWidth = container.clientWidth; // точная ширина видимой области
+    // Принудительно задаём каждому слайду ширину, равную видимой области
+    slides.forEach(slide => {
+        slide.style.width = visibleWidth + 'px';
+    });
+    // Сдвигаем на точное количество пикселей
+    slider.style.transform = `translateX(-${slideIndex * visibleWidth}px)`;
+    
+    // Обновляем активную точку
     document.querySelectorAll('.dot').forEach((dot, idx) => {
         if (idx === slideIndex) dot.classList.add('active-dot');
         else dot.classList.remove('active-dot');
     });
-	}
-
+}
 
     // навигация
     function navigateTo(pageId) {
@@ -858,6 +1127,69 @@ if(isAuthor) {
     initSlider();
     updateAuthUI();
     // если нужно стартовый проект creator
+    
+    
+    // Функции для модального окна обратной связи
+function openContactModal() {
+    document.getElementById('contactModal').style.display = 'flex';
+}
+function closeContactModal() {
+    document.getElementById('contactModal').style.display = 'none';
+}
+// Обработка отправки формы
+document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value;
+    const phone = document.getElementById('contactPhone').value;
+    const email = document.getElementById('contactEmail').value;
+    const msg = document.getElementById('contactMessage').value;
+    // Имитация отправки
+    alert(`Спасибо, ${name}! Мы свяжемся с вами по телефону ${phone} или email ${email} в ближайшее время.`);
+    closeContactModal();
+    document.getElementById('contactForm').reset();
+});
+
+// Назначение обработчиков для всех кнопок связи
+function bindContactButtons() {
+    // Плавающая кнопка
+    const floatBtn = document.getElementById('floatingContactBtn');
+    if(floatBtn) floatBtn.onclick = openContactModal;
+    
+    // Кнопка в хедере
+    const headerBtn = document.getElementById('contactHeaderBtn');
+    if(headerBtn) headerBtn.onclick = (e) => { e.preventDefault(); openContactModal(); };
+    
+    // Кнопка в CTA-блоке
+    const ctaBtn = document.getElementById('ctaContactBtn');
+    if(ctaBtn) ctaBtn.onclick = openContactModal;
+    
+    // Кнопка на странице проектов
+    const projectsBtn = document.getElementById('projectsContactBtn');
+    if(projectsBtn) projectsBtn.onclick = openContactModal;
+    
+    // Кнопка на детальной странице проекта
+    const detailBtn = document.getElementById('detailContactBtn');
+    if(detailBtn) detailBtn.onclick = openContactModal;
+    
+    // Кнопка на странице новостей
+    const newsBtn = document.getElementById('newsContactBtn');
+    if(newsBtn) newsBtn.onclick = openContactModal;
+}
+
+// Вызываем привязку после загрузки страницы, а также после перехода между страницами,
+// потому что некоторые кнопки могут пересоздаваться динамически.
+// Для простоты: вызываем bindContactButtons() в конце loadData, а также в navigateTo для нужных страниц.
+// Модифицируем функцию navigateTo:
+const originalNavigateTo = navigateTo;
+window.navigateTo = function(pageId) {
+    originalNavigateTo(pageId);
+    // После смены страницы привязываем кнопки (некоторые могут быть на новых страницах)
+    bindContactButtons();
+};
+// Также вызываем при старте
+bindContactButtons();
+    
 </script>
 </body>
 </html>
+
